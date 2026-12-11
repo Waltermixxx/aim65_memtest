@@ -1,0 +1,27 @@
+name: Build AIM-65 Memtest ROM
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install cc65 and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cc65 build-essential perl
+
+      - name: Build memtest.bin
+        run: make
+
+      - name: Upload memtest.bin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aim65-memtest-rom
+          path: memtest.bin
